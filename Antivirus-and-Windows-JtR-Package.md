@@ -1,3 +1,5 @@
+Some antiviruses are complaining about Windows JtR binaries.
+****
 BitDefender:
 *  the build uses a Windows 2019 Azure (Official) image;
    * created by Azure team. Everyone can audit the image.
