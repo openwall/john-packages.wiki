@@ -1,0 +1,47 @@
+Using YASM:
+```
+$ john | head -1 # YASM
+John the Ripper 1.9.0-jumbo-1+bleeding-7df682c6da 2024-11-27 02:27:42 +0100 OMP [linux-gnu 64-bit x86_64 AVX2 AC]
+
+$ OMP_NUM_THREADS=$(grep -m1 'cpu cores' /proc/cpuinfo |  awk '{print $4}') john --test --format=o5logon
+Will run 4 OpenMP threads
+Benchmarking: o5logon, Oracle O5LOGON protocol [SHA1 AES 32/64]... (4xOMP) DONE
+Many salts:	24416K c/s real, 6104K c/s virtual
+Only one salt:	15179K c/s real, 3794K c/s virtual
+
+$ OMP_NUM_THREADS=$(nproc) john --test --format=o5logon
+Will run 8 OpenMP threads
+Benchmarking: o5logon, Oracle O5LOGON protocol [SHA1 AES 32/64]... (8xOMP) DONE
+Many salts:	29532K c/s real, 3714K c/s virtual
+Only one salt:	16596K c/s real, 2086K c/s virtual
+
+$ OMP_NUM_THREADS=$(nproc --all) john --test --format=o5logon
+Will run 16 OpenMP threads
+Benchmarking: o5logon, Oracle O5LOGON protocol [SHA1 AES 32/64]... (16xOMP) DONE
+Many salts:	33832K c/s real, 5165K c/s virtual
+Only one salt:	24477K c/s real, 4766K c/s virtual
+```
+
+Using ASM from mbedTLS library:
+```
+$ john | head -1 # mbed library
+John the Ripper 1.9.0-jumbo-1+bleeding-b3bd5ea707 2024-12-01 03:06:08 +0100 OMP [linux-gnu 64-bit x86_64 AVX2 AC]
+
+$ OMP_NUM_THREADS=$(grep -m1 'cpu cores' /proc/cpuinfo |  awk '{print $4}') john --test --format=o5logon
+Will run 4 OpenMP threads
+Benchmarking: o5logon, Oracle O5LOGON protocol [SHA1 AES 32/64]... (4xOMP) DONE
+Many salts:	16941K c/s real, 4240K c/s virtual
+Only one salt:	12390K c/s real, 3113K c/s virtual
+
+$ OMP_NUM_THREADS=$(nproc) john --test --format=o5logon
+Will run 8 OpenMP threads
+Benchmarking: o5logon, Oracle O5LOGON protocol [SHA1 AES 32/64]... (8xOMP) DONE
+Many salts:	17256K c/s real, 2200K c/s virtual
+Only one salt:	11984K c/s real, 1509K c/s virtual
+
+$ OMP_NUM_THREADS=$(nproc --all) john --test --format=o5logon
+Will run 16 OpenMP threads
+Benchmarking: o5logon, Oracle O5LOGON protocol [SHA1 AES 32/64]... (16xOMP) DONE
+Many salts:	20997K c/s real, 3467K c/s virtual
+Only one salt:	14221K c/s real, 2935K c/s virtual
+```
