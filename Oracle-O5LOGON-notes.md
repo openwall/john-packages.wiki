@@ -45,3 +45,23 @@ Benchmarking: o5logon, Oracle O5LOGON protocol [SHA1 AES 32/64]... (16xOMP) DONE
 Many salts:	20997K c/s real, 3467K c/s virtual
 Only one salt:	14221K c/s real, 2935K c/s virtual
 ```
+
+Best:
+
+```
+$ sudo snap refresh john-the-ripper --revision=687 # mbed (ASM)
+
+$ OMP_NUM_THREADS=$(nproc --all) john --test --format=o5logon
+Will run 16 OpenMP threads
+Benchmarking: o5logon, Oracle O5LOGON protocol [SHA1 AES 32/64]... (16xOMP) DONE
+Many salts:	26001K c/s real, 3829K c/s virtual
+Only one salt:	20117K c/s real, 3562K c/s virtual
+
+$ sudo snap refresh john-the-ripper --revision=686 # YASM
+
+$ OMP_NUM_THREADS=$(nproc --all) john --test --format=o5logon
+Will run 16 OpenMP threads
+Benchmarking: o5logon, Oracle O5LOGON protocol [SHA1 AES 32/64]... (16xOMP) DONE
+Many salts:	34390K c/s real, 5294K c/s virtual
+Only one salt:	24412K c/s real, 4824K c/s virtual
+```
