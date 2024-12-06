@@ -65,3 +65,27 @@ Benchmarking: o5logon, Oracle O5LOGON protocol [SHA1 AES 32/64]... (16xOMP) DONE
 Many salts:	34390K c/s real, 5294K c/s virtual
 Only one salt:	24412K c/s real, 4824K c/s virtual
 ```
+
+Intrinsics (revision 688)
+```
+$ john | head -1
+John the Ripper 1.9.0-jumbo-1+bleeding-7c8b5e3de5 2024-12-05 03:30:14 +0100 OMP [linux-gnu 64-bit x86_64 AVX2 AC]
+
+$ OMP_NUM_THREADS=$(grep -m1 'cpu cores' /proc/cpuinfo |  awk '{print $4}') john --test --format=o5logon
+Will run 4 OpenMP threads
+Benchmarking: o5logon, Oracle O5LOGON protocol [SHA1 AES 32/64]... (4xOMP) DONE
+Many salts:	16924K c/s real, 4231K c/s virtual
+Only one salt:	13475K c/s real, 3368K c/s virtual
+
+$ OMP_NUM_THREADS=$(nproc) john --test --format=o5logon
+Will run 8 OpenMP threads
+Benchmarking: o5logon, Oracle O5LOGON protocol [SHA1 AES 32/64]... (8xOMP) DONE
+Many salts:	23879K c/s real, 3017K c/s virtual
+Only one salt:	14909K c/s real, 1873K c/s virtual
+
+$ OMP_NUM_THREADS=$(nproc --all) john --test --format=o5logon
+Will run 16 OpenMP threads
+Benchmarking: o5logon, Oracle O5LOGON protocol [SHA1 AES 32/64]... (16xOMP) DONE
+Many salts:	22609K c/s real, 3055K c/s virtual
+Only one salt:	16908K c/s real, 2856K c/s virtual
+``` 
