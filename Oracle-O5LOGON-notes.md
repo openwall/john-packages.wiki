@@ -112,4 +112,69 @@ Warning: poor OpenMP scalability for this hash type, consider --fork=16
 Will run 16 OpenMP threads
 Press 'q' or Ctrl-C to abort, 'h' for help, almost any other key for status
 0g 0:00:01:00  0g/s 9742Kp/s 9742Kc/s 9742KC/s h072abo..h07bun1
+```
+
+### Using Cloud servers
+```sh
+# CPU
+AMD EPYC 7763 64-Core Processor
+
+# Tests:
+sleep 5
+OMP_NUM_THREADS=$(nproc --all) john --test=10 --format=o5logon; sleep 5
+john --test=10 --format=o5logon; sleep 5
+john ~/o5logon.hash --incremental --max-run=100 || true; sleep 5
+john ~/o5logon.hash --incremental --max-run=100 --fork=$(nproc) || true; sleep 5
+```
+
+
+YASM:
+```sh
+Will run 4 OpenMP threads
+Benchmarking: o5logon, Oracle O5LOGON protocol [SHA1 AES 32/64]... (4xOMP) DONE
+Many salts:	24406K c/s real, 6453K c/s virtual
+Only one salt:	21379K c/s real, 5389K c/s virtual
+
+Will run 4 OpenMP threads
+Benchmarking: o5logon, Oracle O5LOGON protocol [SHA1 AES 32/64]... (4xOMP) DONE
+Many salts:	30108K c/s real, 7572K c/s virtual
+Only one salt:	21929K c/s real, 5496K c/s virtual
+
+Warning: poor OpenMP scalability for this hash type, consider --fork=4
+[...]
+0g 0:00:01:40  0g/s 18137Kp/s 18137Kc/s 18137KC/s dcabeasi..dcablls7
+Session stopped (max run-time reached)
+
+Press Ctrl-C to abort, or send SIGUSR1 to john process for status
+2 0g 0:00:01:40  0g/s 6534Kp/s 6534Kc/s 6534KC/s phildmcb..philbcf5
+4 0g 0:00:01:40  0g/s 6484Kp/s 6484Kc/s 6484KC/s slpvaa..slpvmo
+1 0g 0:00:01:40  0g/s 6528Kp/s 6528Kc/s 6528KC/s rolcybob..rolcymui
+3 0g 0:00:01:40  0g/s 6549Kp/s 6549Kc/s 6549KC/s tasv1d87..tasvorni
+Session stopped (max run-time reached)
+``` 
+
+Intrinsics:
+```sh
+Will run 4 OpenMP threads
+Benchmarking: o5logon, Oracle O5LOGON protocol [SHA1 AES 32/64]... (4xOMP) DONE
+Many salts:	14365K c/s real, 3792K c/s virtual
+Only one salt:	14412K c/s real, 3612K c/s virtual
+
+Will run 4 OpenMP threads
+Benchmarking: o5logon, Oracle O5LOGON protocol [SHA1 AES 32/64]... (4xOMP) DONE
+Many salts:	18483K c/s real, 4638K c/s virtual
+Only one salt:	14761K c/s real, 3713K c/s virtual
+Session stopped (max run-time reached)
+
+Warning: poor OpenMP scalability for this hash type, consider --fork=4
+[...]
+0g 0:00:01:40  0g/s 12791Kp/s 12791Kc/s 12791KC/s yekes3..yekuh8
+Session stopped (max run-time reached)
+
+Press Ctrl-C to abort, or send SIGUSR1 to john process for status
+2 0g 0:00:01:40  0g/s 4218Kp/s 4218Kc/s 4218KC/s dh7kks1..dh7k199
+4 0g 0:00:01:40  0g/s 4215Kp/s 4215Kc/s 4215KC/s adguntor..adgungrt
+3 0g 0:00:01:40  0g/s 4239Kp/s 4239Kc/s 4239KC/s aku2kr2..aku2rb0
+1 0g 0:00:01:40  0g/s 4230Kp/s 4230Kc/s 4230KC/s tirl0en..tirggz7
+Session stopped (max run-time reached)
 ``` 
