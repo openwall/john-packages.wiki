@@ -178,3 +178,32 @@ Press Ctrl-C to abort, or send SIGUSR1 to john process for status
 1 0g 0:00:01:40  0g/s 4230Kp/s 4230Kc/s 4230KC/s tirl0en..tirggz7
 Session stopped (max run-time reached)
 ``` 
+
+Intel(R) Xeon(R) Platinum 8375C CPU @ 2.90GHz
+```sh
+# Only cracking, nproc returns 2
+sudo snap refresh john-the-ripper --revision=686 # YASM
+
+Warning: poor OpenMP scalability for this hash type, consider --fork=2
+[...]
+0g 0:00:01:40  0g/s 8348Kp/s 8348Kc/s 8348KC/s py07h5..py02sl
+Session stopped (max run-time reached)
+
+Node numbers 1-2 of 2 (fork)
+2 0g 0:00:01:40  0g/s 4644Kp/s 4644Kc/s 4644KC/s auxm17e..auxbmf0
+1 0g 0:00:01:40  0g/s 4652Kp/s 4652Kc/s 4652KC/s 7my6y5..7my6we
+Session stopped (max run-time reached)
+
+# -------------------
+sudo snap refresh john-the-ripper --revision=688 # mbed (Intrinsics)
+
+Warning: poor OpenMP scalability for this hash type, consider --fork=2
+[...]
+0g 0:00:01:40  0g/s 5904Kp/s 5904Kc/s 5904KC/s secefogg..secrydru
+Session stopped (max run-time reached)
+
+Node numbers 1-2 of 2 (fork)
+2 0g 0:00:01:40  0g/s 3321Kp/s 3321Kc/s 3321KC/s gaampo2..gaady0)
+1 0g 0:00:01:40  0g/s 3329Kp/s 3329Kc/s 3329KC/s tumb1913..tumb1059
+Session stopped (max run-time reached)
+```
