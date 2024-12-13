@@ -207,3 +207,33 @@ Node numbers 1-2 of 2 (fork)
 1 0g 0:00:01:40  0g/s 3329Kp/s 3329Kc/s 3329KC/s tumb1913..tumb1059
 Session stopped (max run-time reached)
 ```
+
+### After Improvements
+
+```sh
+# ### AMD EPYC 7763 64-Core Processor
+
+john-the-ripper (candidate) 1.9J1+250498b from Claudio André (claudioandre-br) refreshed
+Channel latest/stable for john-the-ripper is closed; temporarily forwarding to candidate.
+
+Warning: poor OpenMP scalability for this hash type, consider --fork=4
+0g 0:00:01:40  0g/s 13012Kp/s 13012Kc/s 13012KC/s ac4l0l3..aalus67
+
+Node numbers 1-4 of 4 (fork)
+3 0g 0:00:01:40  0g/s 4392Kp/s 4392Kc/s 4392KC/s tkbkur2..tkbkuan
+4 0g 0:00:01:40  0g/s 4362Kp/s 4362Kc/s 4362KC/s 21m93505..21m93675
+1 0g 0:00:01:40  0g/s 4390Kp/s 4390Kc/s 4390KC/s am5zhw..abcdx4
+2 0g 0:00:01:40  0g/s 4365Kp/s 4365Kc/s 4365KC/s suglyjen..suglyc26
+
+# ### Intel(R) Xeon(R) Platinum 8375C CPU @ 2.90GHz
+
+john-the-ripper (candidate) 1.9J1+250498b from Claudio André (claudioandre-br) refreshed
+Channel latest/stable for john-the-ripper is closed; temporarily forwarding to candidate.
+
+Warning: poor OpenMP scalability for this hash type, consider --fork=2
+0g 0:00:01:40  0g/s 6600Kp/s 6600Kc/s 6600KC/s to0sci..to0vol
+
+Node numbers 1-2 of 2 (fork)
+2 0g 0:00:01:40  0g/s 3662Kp/s 3662Kc/s 3662KC/s nukki84..nukka84
+1 0g 0:00:01:40  0g/s 3675Kp/s 3675Kc/s 3675KC/s lt3e7..ltr0e
+```
