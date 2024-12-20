@@ -237,3 +237,24 @@ Node numbers 1-2 of 2 (fork)
 2 0g 0:00:01:40  0g/s 3662Kp/s 3662Kc/s 3662KC/s nukki84..nukka84
 1 0g 0:00:01:40  0g/s 3675Kp/s 3675Kc/s 3675KC/s lt3e7..ltr0e
 ```
+
+Evaluate john-the-ripper 1.9J1+07110d8: # revision 691
+```sh
+# AMD EPYC 7763 64-Core Processor
+=> 1
+0g 0:00:01:40  0g/s 14513Kp/s 14513Kc/s 14513KC/s ox5d98..ox5yjg
+
+=> 2
+3 0g 0:00:01:40  0g/s 5066Kp/s 5066Kc/s 5066KC/s ccpt6/9..ccptrso
+2 0g 0:00:01:40  0g/s 5041Kp/s 5041Kc/s 5041KC/s ev7f226..ev7f2WE
+1 0g 0:00:01:40  0g/s 5067Kp/s 5067Kc/s 5067KC/s lempouils..lemmy1957
+4 0g 0:00:01:40  0g/s 5015Kp/s 5015Kc/s 5015KC/s pym0mum..pymsht5
+
+# Intel(R) Xeon(R) Platinum 8375C CPU @ 2.90GHz
+=> 1
+0g 0:00:01:40  0g/s 7068Kp/s 7068Kc/s 7068KC/s jbtr95..jbt5t6
+
+=> 2
+2 0g 0:00:01:40  0g/s 3729Kp/s 3729Kc/s 3729KC/s nbnshms..nbnsoth
+1 0g 0:00:01:40  0g/s 3734Kp/s 3734Kc/s 3734KC/s couch3la..coucabud
+```
